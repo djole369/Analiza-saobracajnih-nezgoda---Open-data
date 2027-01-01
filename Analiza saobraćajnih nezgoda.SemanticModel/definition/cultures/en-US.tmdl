@@ -1,0 +1,25 @@
+cultureInfo en-US
+	translations
+		model Model
+			table Kalkulacije
+				measure BrSN
+					caption: Broj nezgoda
+				measure UkupanBrSN
+					caption: Ukupan broj nezgoda
+
+	linguisticMetadata =
+			{
+			  "Version": "1.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "saobracajne_nezgode__open_data.vrstapokazatelj": {
+			      "Binding": {
+			        "ConceptualEntity": "Saobracajne nezgode - Open Data",
+			        "ConceptualProperty": "VrstaPokazatelj"
+			      },
+			      "State": "Generated"
+			    }
+			  }
+			}
+		contentType: json
+

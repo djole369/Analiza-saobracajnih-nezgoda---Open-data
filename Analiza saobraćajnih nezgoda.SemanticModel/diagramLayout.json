@@ -1,0 +1,61 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 235,
+            "y": 158.625
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "cfec0d90-92b8-4b07-b482-bb6acd3e0375",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 636,
+            "y": 273.125
+          },
+          "nodeIndex": "Saobracajne nezgode - Open Data",
+          "nodeLineageTag": "f0d5bd26-6bd1-4b6f-9f83-1c8232bb5ac5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "Kalkulacije",
+          "nodeLineageTag": "8f47a996-444c-44ee-9270-58941a72076f",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

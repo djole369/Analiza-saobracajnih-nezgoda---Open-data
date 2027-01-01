@@ -1,0 +1,122 @@
+table Date
+	lineageTag: cfec0d90-92b8-4b07-b482-bb6acd3e0375
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: 642939a7-b44f-4b5a-bd1a-c22715b83ba3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Godina
+		formatString: 0
+		lineageTag: d4d374e0-d56f-4f6f-ad56-91a45f34dc82
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Godina]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mesec (br)'
+		formatString: 0
+		lineageTag: 37c2645b-a241-4e8e-bd21-3a7c112159ef
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mesec (br)]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mesec
+		lineageTag: f886cca3-fb84-428c-b9da-d8d81bdd9ab2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mesec]
+		sortByColumn: 'Mesec (br)'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mesec (skraceno)'
+		lineageTag: d838a05a-8714-4e38-ac57-1d54725629aa
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mesec (skraceno)]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dan
+		formatString: 0
+		lineageTag: 54dd95f1-93fe-4635-8868-aa27fa233de3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dan]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dan u nedelji (br)'
+		formatString: 0
+		lineageTag: f2c27115-6436-49b2-852c-353c4b63d6d9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dan u nedelji (br)]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dan u nedelji'
+		lineageTag: ff4363c9-fa55-44d4-81e3-3fe8b7593910
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dan u nedelji]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Kvartal
+		lineageTag: 272dde35-2bcd-4ed0-8e65-2e65c26593b1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Kvartal]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Godina-mesec
+		lineageTag: 21963010-5581-4a53-b006-a21e2e8949b3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Godina-mesec]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vikend
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4d3b9942-d7b5-4edd-94d3-7a3db94abc2a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Vikend]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Date = calculated
+		mode: import
+		source =
+				
+				VAR maxDate = MAX('Saobracajne nezgode - Open Data'[Datum])
+				RETURN
+				    ADDCOLUMNS(
+				        CALENDAR(DATE(2015, 1, 1), maxDate),
+				            "Godina", YEAR([Date]),
+				            "Mesec (br)", MONTH([Date]),
+				            "Mesec", FORMAT([Date], "MMMM"),
+				            "Mesec (skraceno)", FORMAT([Date], "MMM"),
+				            "Dan", DAY([Date]),
+				            "Dan u nedelji (br)", WEEKDAY([Date], 2),
+				            "Dan u nedelji", FORMAT([Date], "dddd"),
+				            "Kvartal", "Q" & FORMAT([Date], "Q"),
+				            "Godina-mesec", FORMAT([Date], "YYYY-MM"),
+				            "Vikend", WEEKDAY([Date],2) > 5
+				        )
+
+	annotation PBI_Id = c4a11b8dac82483681417ec7c2dc097b
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Analiza saobraćajnih nezgoda"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e93996a3-8e80-4e05-a056-95cb4e1a9231"
+  }
+}

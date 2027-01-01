@@ -1,0 +1,9 @@
+cultureInfo sr-Latn-RS
+	translations
+		model Model
+			table Kalkulacije
+				measure BrSN
+					caption: Broj nezgoda
+				measure UkupanBrSN
+					caption: Ukupan broj nezgoda
+

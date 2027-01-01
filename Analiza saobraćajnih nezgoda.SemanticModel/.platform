@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Analiza saobraćajnih nezgoda"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a0ea48ea-d13b-45d3-8794-6a5f3392ab90"
+  }
+}

@@ -1,0 +1,4 @@
+relationship 95dde414-0125-98b2-6c04-3072b8f96eb1
+	fromColumn: 'Saobracajne nezgode - Open Data'.Datum
+	toColumn: Date.Date
+

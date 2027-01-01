@@ -1,0 +1,33 @@
+table Kalkulacije
+	lineageTag: 8f47a996-444c-44ee-9270-58941a72076f
+
+	measure BrSN = COUNTROWS('Saobracajne nezgode - Open Data')
+		formatString: 0
+		lineageTag: fbe799be-5c26-4652-b3c2-8af9f00caee1
+
+	measure UkupanBrSN = COUNTROWS('Saobracajne nezgode - Open Data')
+		formatString: 0
+		lineageTag: b40effe5-1b68-4ee1-a10d-7920d6af5a92
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: a94afc5f-d3ce-4432-aa96-b52c7d0c8d30
+		summarizeBy: none
+		sourceColumn: Column1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Kalkulacije = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

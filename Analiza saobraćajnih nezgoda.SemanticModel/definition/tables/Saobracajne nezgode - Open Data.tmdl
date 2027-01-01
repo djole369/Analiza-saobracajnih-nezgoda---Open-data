@@ -1,0 +1,307 @@
+table 'Saobracajne nezgode - Open Data'
+	lineageTag: f0d5bd26-6bd1-4b6f-9f83-1c8232bb5ac5
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e7444ce-7c5f-45dd-9861-a8d554262a6e
+		summarizeBy: count
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Policijska uprava'
+		dataType: string
+		lineageTag: 19289ebb-b47d-447a-8aeb-2e96a231bf76
+		summarizeBy: none
+		sourceColumn: Policijska uprava
+
+		annotation SummarizationSetBy = Automatic
+
+	column Opstina
+		dataType: string
+		lineageTag: 9ff7eb4f-c976-432b-932b-31f597773e8a
+		summarizeBy: none
+		sourceColumn: Opstina
+
+		annotation SummarizationSetBy = Automatic
+
+	column Datum
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c7742b9d-f763-4322-a407-59ab054eac82
+		summarizeBy: none
+		sourceColumn: Datum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Vreme
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 0feb3147-184c-4c1e-90c9-22f06968d027
+		summarizeBy: none
+		sourceColumn: Vreme
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column 'X koordinata'
+		dataType: double
+		lineageTag: e76cf232-09b6-44a7-a54b-7b694b972636
+		summarizeBy: sum
+		sourceColumn: X koordinata
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Y koordinata'
+		dataType: double
+		lineageTag: 24d1dec9-405a-465c-9ffe-637538b6cf0e
+		summarizeBy: sum
+		sourceColumn: Y koordinata
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Vrsta
+		dataType: string
+		lineageTag: c2330b0a-1ebb-4e70-b346-3eb98a0169e3
+		summarizeBy: none
+		sourceColumn: Vrsta
+
+		annotation SummarizationSetBy = Automatic
+
+	column Naziv
+		dataType: string
+		lineageTag: 261c5b78-fdce-459f-9ed1-d4f0c583a7cf
+		summarizeBy: none
+		sourceColumn: Naziv
+
+		annotation SummarizationSetBy = Automatic
+
+	column Opis
+		dataType: string
+		lineageTag: adb8dc77-7b40-49a0-a3f1-ddf14c438167
+		summarizeBy: none
+		sourceColumn: Opis
+
+		annotation SummarizationSetBy = Automatic
+
+	column SourceFile
+		dataType: string
+		lineageTag: 1c2eacab-f6bb-452e-acc2-22120cc93668
+		summarizeBy: none
+		sourceColumn: SourceFile
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeoDana =
+			
+			VAR sat = HOUR(TIMEVALUE('Saobracajne nezgode - Open Data'[Vreme]))
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        sat IN { 6, 7, 8, 9, 10, 11 }, "Jutro",
+			        sat IN { 12, 13, 14, 15, 16 }, "Popodne",
+			        sat IN { 17, 18, 19 }, "Predveče",
+			        sat IN { 20, 21, 22, 23, 0, 1, 2, 3, 4, 5 }, "Noć"
+			    )
+		lineageTag: d6a53d86-2b48-4db1-ac51-a404f53af6c1
+		summarizeBy: none
+		sortByColumn: DeoDanaSort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeoDanaSort =
+			
+			VAR sat = HOUR(TIMEVALUE('Saobracajne nezgode - Open Data'[Vreme]))
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        sat IN {6, 7, 8, 9, 10, 11}, 1,
+			        sat IN {12, 13, 14, 15, 16}, 2,
+			        sat IN {17, 18, 19}, 3,
+			        sat IN {20, 21, 22, 23, 0, 1, 2, 3, 4, 5}, 4
+			    )
+		formatString: 0
+		lineageTag: 13a5e057-a54f-4388-929d-53393fd41a97
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column VrstaPokazatelj = ```
+			
+			    SWITCH(
+			        'Saobracajne nezgode - Open Data'[Vrsta],
+			        "Sa mat.stetom", "🔵",
+			        "Sa povredjenim", "🟡",
+			        "Sa poginulim", "🔴"
+			    )
+			```
+		lineageTag: 6bf86106-ccd1-4f91-a93d-25818ccce6f0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Saobracajne nezgode - Open Data' = m
+		mode: import
+		source =
+				let
+				    User   = "djole369",
+				    Repo   = "Analiza-saobracajnih-nezgoda---Open-data",
+				    Branch = "main",
+				    Folder = "Nez_OpenData",
+				
+				    AllowedExtensions = {".xlsx", ".xls", ".xlsm"},
+				    Listing = Json.Document(
+				        Web.Contents(
+				            "https://api.github.com",
+				            [
+				                RelativePath = "repos/" & User & "/" & Repo & "/contents/" & Folder,
+				                Headers = [ #"User-Agent" = "powerquery", #"Accept" = "application/vnd.github+json" ]
+				            ]
+				        )
+				    ),
+				    ListingTable  = Table.FromRecords(Listing),
+				    OnlyFiles     = Table.SelectRows(ListingTable, each [type] = "file"),
+				    FilteredFiles = Table.SelectRows(
+				        OnlyFiles,
+				        each List.Contains(
+				            AllowedExtensions,
+				            Text.Lower("." & Text.AfterDelimiter([name], ".", {0, RelativePosition.FromEnd}))
+				        )
+				    ),
+				    RenamedName = Table.RenameColumns(FilteredFiles, {{"name", "Name"}}),
+				    FileRows    = Table.ToRecords(Table.SelectColumns(RenamedName, {"Name"})),
+				
+				    ProcessFile = (fileRecord as record) =>
+				        let
+				            fileName = fileRecord[Name],
+				
+				            wb = Excel.Workbook(
+				                Web.Contents(
+				                    "https://raw.githubusercontent.com",
+				                    [ RelativePath = User & "/" & Repo & "/" & Branch & "/" & Folder & "/" & Uri.EscapeDataString(fileName) ]
+				                ),
+				                null, true),
+				
+				            matchingSheets = Table.SelectRows(wb, each Text.Contains(Text.Lower(Record.Field(_, "Item")), "nez_opendata")),
+				            chosenSheet =
+				                if Table.RowCount(matchingSheets) > 0 then
+				                    matchingSheets{0}[Data]
+				                else
+				                    (if Table.RowCount(wb) > 0 then wb{0}[Data] else #table({}, {})),
+				
+				            TryChangeType = try Table.TransformColumnTypes(chosenSheet,
+				                {
+				                    {"Column1", Int64.Type},
+				                    {"Column2", type text},
+				                    {"Column3", type text},
+				                    {"Column4", type text},
+				                    {"Column5", type text},
+				                    {"Column6", type text},
+				                    {"Column7", type text},
+				                    {"Column8", type text},
+				                    {"Column9", type text}
+				                }) otherwise chosenSheet,
+				
+				            Renamed1 = Table.RenameColumns(TryChangeType,
+				                List.Select(
+				                    {
+				                        {"Column2","Opstina"},
+				                        {"Column3","Grad"},
+				                        {"Column4","Datum"}
+				                    },
+				                    each Table.HasColumns(TryChangeType, { _{0} })
+				                )
+				            ),
+				
+				            SplitDatum =
+				                if Table.HasColumns(Renamed1, {"Datum"}) then
+				                    Table.SplitColumn(Renamed1, "Datum", Splitter.SplitTextByDelimiter(",", QuoteStyle.None), {"Datum.1", "Datum.2"})
+				                else
+				                    Renamed1,
+				
+				            ChangeSplitTypes = Table.TransformColumnTypes(SplitDatum,
+				                List.Select(
+				                    {
+				                        {"Datum.1", type text},
+				                        {"Datum.2", type time}
+				                    },
+				                    each Table.HasColumns(SplitDatum, { _{0} })
+				                )
+				            ),
+				
+				            FinalRenames = Table.RenameColumns(ChangeSplitTypes,
+				                List.Select(
+				                    {
+				                        {"Datum.1", "Datum"},
+				                        {"Datum.2", "Vreme"},
+				                        {"Column7", "Vrsta"},
+				                        {"Column8", "Naziv"},
+				                        {"Column9", "Opis"},
+				                        {"Column1", "ID"},
+				                        {"Opstina", "Policijska uprava"},
+				                        {"Grad", "Opstina"},
+				                        {"Column5", "X koordinata"},
+				                        {"Column6", "Y koordinata"}
+				                    },
+				                    each List.Contains(Table.ColumnNames(ChangeSplitTypes), _{0})
+				                )
+				            ),
+				
+				            FinalTyped =
+				                if List.Contains(Table.ColumnNames(FinalRenames), "Datum") then
+				                    Table.TransformColumnTypes(FinalRenames, {{"Datum", type date}}, "sr-Latn-RS")
+				                else
+				                    FinalRenames,
+				
+				            FixCoord = (v as any) as nullable number =>
+				                let
+				                    t = Text.From(v),
+				                    fixed =
+				                        if Text.Contains(t, ".") then
+				                            t
+				                        else
+				                            Text.Start(t, 2) & "." & Text.Range(t, 2),
+				                    n = try Number.FromText(fixed) otherwise null
+				                in
+				                    n,
+				
+				            FixedCoords =
+				                Table.TransformColumns(
+				                    FinalTyped,
+				                    {
+				                        {"X koordinata", FixCoord, type number},
+				                        {"Y koordinata", FixCoord, type number}
+				                    }
+				                ),
+				
+				            AddSource = Table.AddColumn(FixedCoords, "SourceFile", each fileName, type text)
+				        in
+				            AddSource,
+				
+				    TablesList = List.Transform(FileRows, each ProcessFile(_)),
+				
+				    Result =
+				        if List.Count(TablesList) = 0 then
+				            #table(
+				                {"ID","Policijska uprava","Opstina","Datum","Vreme","Vrsta","Naziv","Opis","X koordinata","Y koordinata","SourceFile"},
+				                {}
+				            )
+				        else
+				            Table.Combine(TablesList)
+				in
+				    Result
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+
