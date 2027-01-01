@@ -155,9 +155,9 @@ table 'Saobracajne nezgode - Open Data'
 		source =
 				let
 				    User   = "djole369",
-				    Repo   = "Analiza-saobracajnih-nezgoda---Open-data",
+				    Repo   = "Analiza-saobracajnih-nezgoda",
 				    Branch = "main",
-				    Folder = "Nez_OpenData",
+				    Folder = "Data",
 				
 				    AllowedExtensions = {".xlsx", ".xls", ".xlsm"},
 				    Listing = Json.Document(
